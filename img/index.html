@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <title>nebulosa
+  </title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="Órbita, inicio">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-name">órbita<span class="brand-dot">.</span></span>
+      </a>
+
+      <div class="topbar-note"><span class="signal-dot"></span> SISTEMA EN LÍNEA</div>
+
+      <button class="pause-button" id="pause-button" type="button" aria-label="Pausar juego" disabled>
+        
+        <span class="pause-icon" aria-hidden="true">Ⅱ</span><span id="pause-label">PAUSAR</span>
+      </button>
+    </header>
+
+    <section class="mission" aria-label="Panel de juego">
+      <div class="mission-heading">
+        <div>
+          <p class="eyebrow">SECTOR 07 <span>·</span> MISIÓN DE SUPERVIVENCIA</p>
+          <h1>Campo de asteroides</h1>
+        </div>
+        <div class="mission-coordinates" aria-label="Coordenadas de la misión">
+          <span>COORDENADAS</span><strong>04° 18′ · ORIÓN</strong>
+        </div>
+      </div>
+
+      <div class="hud" aria-label="Estadísticas de la misión">
+        <div class="hud-card level-card">
+          <span class="hud-label">NIVEL</span>
+          <strong class="hud-value" id="level-value">01</strong>
+          <span class="hud-caption">SECTOR ACTUAL</span>
+        </div>
+        <div class="hud-card score-card">
+          <span class="hud-label">PUNTUACIÓN</span>
+          <strong class="hud-value" id="score-value">000000</strong>
+          <span class="hud-caption">PUNTOS</span>
+        </div>
+        <div class="hud-card progress-card">
+          <div class="progress-topline"><span class="hud-label">METEORITOS</span><strong id="destroyed-value">00</strong></div>
+          <div class="progress-track" role="progressbar" aria-label="Progreso al siguiente nivel" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="level-progress"><span id="progress-fill"></span></div>
+          <span class="hud-caption"><b id="progress-count">0</b> / 6 PARA SUBIR DE NIVEL</span>
+        </div>
+        <div class="hud-card lives-card">
+          <span class="hud-label">VIDAS</span>
+          <div class="life-icons" id="life-icons" aria-label="3 vidas">
+            <span class="life-icon" aria-hidden="true"></span><span class="life-icon" aria-hidden="true"></span><span class="life-icon" aria-hidden="true"></span>
+          </div>
+          <span class="hud-caption" id="lives-caption">NAVE INTACTA</span>
+        </div>
+      </div>
+
+      <div class="game-frame">
+        <div class="frame-topline" aria-hidden="true"><span>VISTA DE VUELO</span><span class="frame-live"><i></i> EN VIVO</span></div>
+        <div class="game-stage" id="game-stage">
+          <canvas id="game-canvas" width="640" height="480" aria-label="Campo de asteroides. Mueve la nave y dispara a los meteoritos." role="img"></canvas>
+          <div class="stage-vignette" aria-hidden="true"></div>
+          <section class="game-overlay is-visible" id="game-overlay" aria-live="polite" aria-label="Estado del juego">
+            <div class="overlay-card">
+              <div class="overlay-emblem" aria-hidden="true"><span>✦</span></div>
+              <p class="overlay-kicker" id="overlay-kicker">LLAMADA DE AUXILIO RECIBIDA</p>
+              <h2 id="overlay-title">¿Lista para despegar?</h2>
+              <p class="overlay-copy" id="overlay-copy">Despeja el campo de asteroides y mantén tu nave a salvo.</p>
+              <button class="launch-button" id="launch-button" type="button"><span id="launch-label">INICIAR MISIÓN</span><span aria-hidden="true">↗</span></button>
+              <span class="overlay-hint" id="overlay-hint">PREPARA TU NAVE, PILOTO</span>
+            </div>
+          </section>
+          <div class="screen-corner corner-tl" aria-hidden="true"></div><div class="screen-corner corner-tr" aria-hidden="true"></div>
+          <div class="screen-corner corner-bl" aria-hidden="true"></div><div class="screen-corner corner-br" aria-hidden="true"></div>
+        </div>
+        <div class="frame-bottomline" aria-hidden="true"><span>ÓRBITA ESTABLE</span><span>640 <i>×</i> 480</span></div>
+      </div>
+
+      <div class="controls-row">
+        <div class="control-hint"><span class="key-group"><kbd>←</kbd><kbd>→</kbd></span><span>o <kbd>A</kbd> <kbd>D</kbd> <span class="hint-muted">mover nave</span></span></div>
+        <div class="controls-divider"></div>
+        <div class="control-hint"><kbd class="space-key">ESPACIO</kbd><span class="hint-muted">o clic para disparar</span></div>
+        <div class="controls-tip"><span class="tip-star">✦</span> Cada 6 meteoritos, subes de nivel</div>
+      </div>
+
+      <div class="touch-controls" aria-label="Controles táctiles">
+        <button type="button" class="touch-button move-touch" data-control="left" aria-label="Mover a la izquierda">←</button>
+        <button type="button" class="touch-button move-touch" data-control="right" aria-label="Mover a la derecha">→</button>
+        <button type="button" class="touch-button fire-touch" data-control="fire" aria-label="Disparar">DISPARAR <span aria-hidden="true">✦</span></button>
+      </div>
+    </section>
+
+    <footer class="footer-note"><span>✦</span> Un universo, tres vidas. Haz que cada disparo cuente.</footer>
+  </main>
+</body>
+</html>
